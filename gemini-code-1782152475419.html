@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #8854C0, #00C9A7, #FDCB6E, #FF4757);
+            --correct-color: #00D26A;
+            --incorrect-color: #FF4757;
+            --card-bg: rgba(255, 255, 255, 0.93);
+            --text-main: #2d3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #00C9A7, #FDCB6E, #FF4757);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* Họa tiết SVG vui nhộn lơ lửng */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text x='10' y='40' font-size='35'>🏡</text><text x='70' y='50' font-size='30'>🌳</text><text x='40' y='100' font-size='32'>🌾</text><text x='80' y='100' font-size='28'>🎨</text></svg>");
+            background-repeat: repeat;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .teacher-title {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #8854C0;
+            font-weight: 900;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-btn {
+            background: #8854C0;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #6c3da3;
+            transition: all 0.1s;
+        }
+
+        .timer-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 transparent;
+        }
+
+        .timer-display {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: #2d3436;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Main Workspace Splitted */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .pane {
+            width: 50%;
+            height: calc(100vh - 58px);
+            overflow-y: auto;
+            padding: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .pane-left {
+            border-right: 4px dashed rgba(255,255,255,0.4);
+        }
+
+        /* Game Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border: 3px solid #fff;
+        }
+
+        .card-title {
+            margin-top: 0;
+            color: #8854C0;
+            border-bottom: 3px dashed #8854C0;
+            padding-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Inline Cloze styles */
+        .cloze-blank {
+            display: inline-block;
+            background: #dfe6e9;
+            border: 2px solid #b2bec3;
+            padding: 2px 10px;
+            margin: 0 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #7f8c8d;
+            transition: all 0.2s;
+        }
+        .cloze-blank:hover {
+            background: #ffeaa7;
+        }
+        .cloze-blank.revealed {
+            background: var(--correct-color);
+            color: white;
+            border-color: #00b894;
+        }
+
+        /* Translation Toggle button */
+        .translate-btn {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 0 #00a88b;
+            margin: 10px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .translate-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 transparent;
+        }
+        .translation-box {
+            display: none;
+            background: #f1f2f6;
+            border-left: 5px solid #00C9A7;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        /* Glossary Table */
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .glossary-table th, .glossary-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        .glossary-table th {
+            background: #8854C0;
+            color: white;
+        }
+
+        /* Question items & Option boxes */
+        .question-block {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media(max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 3px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 0 #e2e8f0;
+        }
+        .option-btn:hover:not([disabled]) {
+            transform: scale(1.02);
+            background: #fff;
+            border-color: #b2bec3;
+        }
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00b894 !important;
+            box-shadow: 0 4px 0 #009473 !important;
+        }
+        .option-btn.incorrect {
+            background-color: var(--incorrect-color) !important;
+            color: white !important;
+            border-color: #d63031 !important;
+            box-shadow: 0 4px 0 #b32424 !important;
+        }
+        
+        /* Shake Animation for incorrect choices */
+        .shake {
+            animation: shakeAnim 0.4s ease;
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Detailed Explanation Block */
+        .explanation-block {
+            display: none;
+            background: #f9f6ff;
+            border: 2px dashed #8854C0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Submit Footer Button */
+        .submit-container {
+            padding: 20px 0;
+            text-align: center;
+        }
+        .btn-finish {
+            background: linear-gradient(135deg, #FF4757, #FF6B81);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b32424;
+            transition: all 0.1s;
+        }
+        .btn-finish:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 transparent;
+        }
+
+        /* Modal Summary Popup */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid #FDCB6E;
+            position: relative;
+            animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #8854C0;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            box-shadow: 0 6px 0 #6c3da3;
+        }
+        .score-circle span { font-size: 1rem; font-weight: 500; opacity: 0.9; }
+        .modal-feedback {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+        .modal-close-btn {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00a88b;
+        }
+
+        /* Sign images placeholder generated via clean CSS layout inside Right pane */
+        .sign-graphic {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            padding: 15px;
+            text-align: center;
+            font-weight: 900;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            color: #856404;
+        }
+        .sign-danger {
+            background: #f8d7da;
+            border: 4px dashed #dc3545;
+            color: #721c24;
+        }
+
+        /* Confetti elements canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 150;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Navigation Control -->
+    <div class="top-bar">
+        <div>
+            <h5 class="teacher-title">Giáo viên tạo: Ms Lê Hằng English 🌟</h5>
+        </div>
+        <div class="timer-container">
+            <button class="timer-btn" id="timer-toggle-btn" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+            <div class="timer-display" id="timer-text">10:00</div>
+        </div>
+    </div>
+
+    <!-- Main Dynamic Splitted Section -->
+    <div class="workspace">
+        
+        <!-- LEFT PANEL: Reading passages + Glossary -->
+        <div class="pane pane-left">
+            
+            <!-- Exercise 18 Section -->
+            <div class="card">
+                <h3 class="card-title">Exercise 18: Passage Context</h3>
+                <p>
+                    Living in the countryside brings us many benefits. First of all, the 
+                    <b>(1) environment</b> in the countryside is less polluted than in the city. You can enjoy fresh air, clean rivers, and 
+                    <b>(2) peaceful</b> life there. Second, there are no traffic jams because the main 
+                    <b>(3) vehicles</b> are bikes, electric motorbikes or walking. Besides, everything in the countryside is 
+                    <b>(4) cheaper</b> and healthier than in the city. Farmers often grow clean vegetables in their 
+                    <b>(5) gardens</b>. They also 
+                    <b>(6) raise</b> poultry and pigs for meat. It is great to live in the countryside.
+                </p>
+                <button class="translate-btn" onclick="toggleTranslation('trans-18')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box" id="trans-18">
+                    Sống ở nông thôn mang lại cho chúng ta nhiều lợi ích. Trước hết, môi trường ở nông thôn ít bị ô nhiễm hơn ở thành phố. Bạn có thể tận hưởng không khí trong lành, những dòng sông sạch và cuộc sống thanh bình ở đó. Thứ hai, không có kẹt xe vì các phương tiện giao thông chính là xe đạp, xe máy điện hoặc đi bộ. Bên cạnh đó, mọi thứ ở nông thôn đều rẻ hơn và lành mạnh hơn ở thành phố. Nông dân thường trồng rau sạch trong vườn của họ. Họ cũng chăn nuôi gia cầm và lợn để lấy thịt. Thật tuyệt vời khi được sống ở vùng nông thôn.
+                </div>
+
+                <!-- Glossary 18 -->
+                <table class="glossary-table">
+                    <thead>
+                        <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Countryside</td><td>(n)</td><td>Nông thôn, miền quê</td></tr>
+                        <tr><td>Benefit</td><td>(n)</td><td>Lợi ích</td></tr>
+                        <tr><td>Environment</td><td>(n)</td><td>Môi trường</td></tr>
+                        <tr><td>Polluted</td><td>(adj)</td><td>Bị ô nhiễm</td></tr>
+                        <tr><td>Peaceful</td><td>(adj)</td><td>Thanh bình, yên ả</td></tr>
+                        <tr><td>Vehicle</td><td>(n)</td><td>Phương tiện giao thông</td></tr>
+                        <tr><td>Cheaper</td><td>(adj-comp)</td><td>Rẻ hơn</td></tr>
+                        <tr><td>Healthier</td><td>(adj-comp)</td><td>Lành mạnh hơn, tốt cho sức khỏe hơn</td></tr>
+                        <tr><td>Garden</td><td>(n)</td><td>Khu vườn</td></tr>
+                        <tr><td>Raise</td><td>(v)</td><td>Chăn nuôi, nuôi trồng</td></tr>
+                        <tr><td>Poultry</td><td>(n)</td><td>Gia cầm (gà, vịt...)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exercise 19 - Passage 1 -->
+            <div class="card">
+                <h3 class="card-title">Exercise 19 - Đoạn ❶</h3>
+                <p>
+                    Viet Nam is famous for its countryside and traditional village life. In a Vietnamese village, people live (1)_______ to nature and are more self-sufficient. They grow their own vegetables and raise their own animals. There are also (2)_______ rice fields where farmers work hard to produce the staple food of the country.
+                </p>
+                <p>
+                    In the village, people are more connected to their community. They often help each other (3)_______ tasks like farming, building homes, and cooking. There are also many festivals throughout the year where people come together to (4)_______ and share food.
+                </p>
+                <p>
+                    Despite the many benefits of village life, there are also some (5)_______. Access to healthcare and education can be limited. Many young people also leave the village to find work in the city, which can lead to a decline in the population.
+                </p>
+                <p>
+                    Overall, life in a Vietnamese village is simple and traditional, but also has its challenges. (6)_______, many people continue to cherish and preserve this way of life.
+                </p>
+                <button class="translate-btn" onclick="toggleTranslation('trans-19-1')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box" id="trans-19-1">
+                    Việt Nam nổi tiếng với vùng nông thôn và cuộc sống làng quê truyền thống. Ở một ngôi làng Việt Nam, người dân sống gần gũi với thiên nhiên hơn và tự cung tự cấp nhiều hơn. Họ tự trồng rau và tự nuôi động vật. Ngoài ra còn có nhiều cánh đồng lúa nơi những người nông dân làm việc chăm chỉ để sản xuất ra lương thực chủ yếu của đất nước.<br><br>
+                    Ở làng, mọi người kết nối nhiều hơn với cộng đồng của họ. Họ thường giúp đỡ lẫn nhau trong các công việc như làm ruộng, xây nhà và nấu ăn. Ngoài ra còn có nhiều lễ hội trong suốt cả năm để mọi người cùng nhau kỷ niệm và chia sẻ thức ăn.<br><br>
+                    Mặc dù có nhiều lợi ích của cuộc sống làng quê, nhưng cũng có một số thách thức. Việc tiếp cận dịch vụ y tế và giáo dục có thể bị hạn chế. Nhiều người trẻ cũng rời làng để tìm việc làm ở thành phố, điều này có thể dẫn đến sự suy giảm dân số.<br><br>
+                    Nhìn chung, cuộc sống ở một ngôi làng Việt Nam tuy đơn giản, truyền thống nhưng cũng không ít thử thách. Tuy nhiên, nhiều người vẫn tiếp tục yêu mến và giữ gìn lối sống này.
+                </div>
+
+                <table class="glossary-table">
+                    <thead>
+                        <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Traditional</td><td>(adj)</td><td>Truyền thống</td></tr>
+                        <tr><td>Self-sufficient</td><td>(adj)</td><td>Tự cung tự cấp</td></tr>
+                        <tr><td>Staple food</td><td>(n)</td><td>Lương thực chủ yếu</td></tr>
+                        <tr><td>Connected</td><td>(adj)</td><td>Kết nối, gắn bó</td></tr>
+                        <tr><td>Community</td><td>(n)</td><td>Cộng đồng</td></tr>
+                        <tr><td>Celebrate</td><td>(v)</td><td>Ăn mừng, kỷ niệm</td></tr>
+                        <tr><td>Healthcare</td><td>(n)</td><td>Chăm sóc sức khỏe, y tế</td></tr>
+                        <tr><td>Decline</td><td>(n/v)</td><td>Sự sụt giảm, suy thoái</td></tr>
+                        <tr><td>Cherish</td><td>(v)</td><td>Yêu thương, trân trọng</td></tr>
+                        <tr><td>Preserve</td><td>(v)</td><td>Bảo tồn, giữ gìn</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exercise 19 - Passage 2 -->
+            <div class="card">
+                <h3 class="card-title">Exercise 19 - Đoạn ❷</h3>
+                <p>
+                    Last summer, Long went (1)________ a holiday for two weeks to the island of Cat Ba. He (2)______ a hotel which had a wonderful swimming pool and beautiful views of the sea. It was in a village where the local people went fishing in the winter, and foreign visitors came in the summer.
+                </p>
+                <p>
+                    Long spent his first day on the beach, but on the second day he felt very ill. First, he was too hot, then he was too cold. He couldn't understand why he felt (3)______ that. So he went to see the local doctor, who was a very nice man, and (4)_______ voice was so sweet.
+                </p>
+                <p>
+                    "Summer is a time when people often feel ill," the doctor said. "It's too hot for most of us! (5)_______ this medicine, and stay out of the sun." Long took the doctor's (6)_______ and stayed in his room for the rest of his holiday. He soon felt better. "What a cheap holiday!" he thought happily.
+                </p>
+                <button class="translate-btn" onclick="toggleTranslation('trans-19-2')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box" id="trans-19-2">
+                    Mùa hè năm ngoái, Long đã đi nghỉ mát hai tuần tại đảo Cát Bà. Cậu ấy đã thuê một khách sạn có hồ bơi tuyệt vời và tầm nhìn ra biển rất đẹp. Nó nằm trong một ngôi làng nơi người dân địa phương đi đánh cá vào mùa đông, và khách nước ngoài đến vào mùa hè.<br><br>
+                    Long dành ngày đầu tiên trên bãi biển, nhưng đến ngày thứ hai cậu cảm thấy rất mệt. Đầu tiên, cậu thấy quá nóng, sau đó lại quá lạnh. Cậu không thể hiểu tại sao mình lại cảm thấy như vậy. Vì vậy, cậu đã đến gặp bác sĩ địa phương, một người đàn ông rất tốt bụng và có giọng nói rất ngọt ngào.<br><br>
+                    "Mùa hè là khoảng thời gian mọi người thường dễ đổ bệnh," bác sĩ nói. "Thời tiết quá nóng đối với hầu hết chúng ta! Hãy uống liều thuốc này và tránh ánh nắng mặt trời." Long đã nghe theo lời khuyên của bác sĩ và ở trong phòng suốt thời gian còn lại của kỳ nghỉ. Cậu sớm cảm thấy khỏe hơn. "Thật là một kỳ nghỉ rẻ tiền!" cậu nghĩ một cách vui vẻ.
+                </div>
+
+                <table class="glossary-table">
+                    <thead>
+                        <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Foreign visitor</td><td>(n)</td><td>Khách du lịch nước ngoài</td></tr>
+                        <tr><td>Ill</td><td>(adj)</td><td>Bị ốm, bị bệnh</td></tr>
+                        <tr><td>Understand</td><td>(v)</td><td>Hiểu được</td></tr>
+                        <tr><td>Voice</td><td>(n)</td><td>Giọng nói</td></tr>
+                        <tr><td>Sweet</td><td>(adj)</td><td>Ngọt ngào, dịu dàng</td></tr>
+                        <tr><td>Medicine</td><td>(n)</td><td>Thuốc uống</td></tr>
+                        <tr><td>Advice</td><td>(n)</td><td>Lời khuyên</td></tr>
+                        <tr><td>Advise</td><td>(v)</td><td>Khuyên bảo (động từ)</td></tr>
+                        <tr><td>Opportunity</td><td>(n)</td><td>Cơ hội</td></tr>
+                        <tr><td>Happily</td><td>(adv)</td><td>Một cách hạnh phúc, vui vẻ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exercise 22 - Passage 1 -->
+            <div class="card">
+                <h3 class="card-title">Exercise 22 - Đoạn ❶</h3>
+                <p>
+                    Living in the country is something that people from the city often dream about. However, in reality, it has both advantages and disadvantages.
+                </p>
+                <p>
+                    There are certainly many advantages to living in the country. First, you can enjoy peace and quietness. Moreover, people tend to be friendlier. A further advantage is that there is less traffic, so it is safer for young children.
+                </p>
+                <p>
+                    However, there are certain disadvantages or <b>drawbacks</b> to life outside the city. First, because there are fewer people, you are likely to have few friends. In addition, entertainment is difficult to find, particularly in the evening. Furthermore, the fact that there are fewer shops and services means that it is hard to find jobs.
+                </p>
+                <p>
+                    In short, it can be seen that the country is more suitable for some people than others. On the whole, <b>it</b> is often the best for those who are retired or who have young children. In contrast, young people who have a career are better provided in the city.
+                </p>
+                <button class="translate-btn" onclick="toggleTranslation('trans-22-1')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box" id="trans-22-1">
+                    Sống ở nông thôn là điều mà người dân thành phố thường mơ ước. Tuy nhiên, trong thực tế, nó có cả ưu điểm và nhược điểm.<br>
+                    Chắc chắn có nhiều lợi thế khi sống ở nông thôn. Đầu tiên, bạn có thể tận hưởng sự hòa bình và yên tĩnh. Hơn nữa, con người có xu hướng thân thiện hơn. Một ưu điểm nữa là ít phương tiện giao thông nên an toàn hơn cho trẻ nhỏ.<br>
+                    Tuy nhiên, có một số bất lợi hoặc hạn chế đối với cuộc sống bên ngoài thành phố. Thứ nhất, vì ít người nên bạn có thể có ít bạn bè. Ngoài ra, rất khó tìm được hoạt động giải trí, đặc biệt là vào buổi tối. Hơn nữa, việc có ít cửa hàng, dịch vụ đồng nghĩa với việc khó tìm việc làm.<br>
+                    Tóm lại, có thể thấy vùng nông thôn phù hợp với người này hơn người khác. Nhìn chung, nó thường là tốt nhất cho những người đã nghỉ hưu hoặc những người có con nhỏ. Ngược lại, những người trẻ tuổi có sự nghiệp được đáp ứng tốt hơn ở thành phố.
+                </div>
+            </div>
+
+            <!-- Exercise 22 - Passage 2 -->
+            <div class="card">
+                <h3 class="card-title">Exercise 22 - Đoạn ❷</h3>
+                <p>
+                    With the habit of working in teams and being helpful to one other, villagers usually earn their living from farming, raising livestock and making handicrafts. <b>They</b> live in a small community with a temple or a communal cultural house where great events, such as festivals worshipping the village god and traditional games are organized. Villagers in the South usually live in houses lined up along the central road and built on stilts to keep above flood waters. Along the coastal lines, fishermen depend on the sea as a means of <b>livelihood</b>. In the Central of Vietnam, a place suffering lots of natural disasters all the year round, citizens tend to be more studious and hard-working than those in regions with favourable conditions. People in the central highlands and the northern mountains live by growing rice, rubber trees, coffee and tea as well as hunting.
+                </p>
+                <button class="translate-btn" onclick="toggleTranslation('trans-22-2')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box" id="trans-22-2">
+                    Với thói quen làm việc theo nhóm và giúp đỡ lẫn nhau, dân làng thường kiếm sống bằng nghề nông, chăn nuôi gia súc và làm đồ thủ công mỹ nghệ. Họ sống trong một cộng đồng nhỏ có ngôi chùa hoặc nhà văn hóa chung, nơi tổ chức các sự kiện lớn như lễ hội thờ thành hoàng làng và các trò chơi truyền thống. Dân làng ở miền Nam thường sống trong những ngôi nhà xếp hàng dọc theo trục đường chính và được xây dựng trên các cây cột (nhà sàn) để tránh nước lũ. Dọc theo các vùng duyên hải, ngư dân phụ thuộc vào biển như một phương tiện kiếm sống. Ở miền Trung Việt Nam, nơi quanh năm hứng chịu nhiều thiên tai, người dân có xu hướng hiếu học, chăm chỉ hơn những vùng có điều kiện thuận lợi. Người dân ở Tây Nguyên và miền núi phía Bắc sống bằng nghề trồng lúa, cao su, cà phê, chè cũng như săn bắn.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: Exercises Interactive Mode -->
+        <div class="pane pane-right" id="exercise-pane">
+            
+            <!-- Exercise 18 interactive Cloze -->
+            <div class="card">
+                <h3 class="card-title">Exercise 18: Click vào dấu chấm lửng để xem đáp án đúng</h3>
+                <p>
+                    Living in the countryside brings us many benefits. First of all, the (1) <span class="cloze-blank" onclick="revealCloze(this, 'environment')">...........</span> in the countryside is less polluted than in the city. You can enjoy fresh air, clean rivers, and (2) <span class="cloze-blank" onclick="revealCloze(this, 'peaceful')">...........</span> life there. Second, there are no traffic jams because the main (3) <span class="cloze-blank" onclick="revealCloze(this, 'vehicles')">...........</span> are bikes, electric motorbikes or walking. Besides, everything in the countryside is (4) <span class="cloze-blank" onclick="revealCloze(this, 'cheaper')">...........</span> and healthier than in the city. Farmers often grow clean vegetables in their (5) <span class="cloze-blank" onclick="revealCloze(this, 'gardens')">...........</span>. They also (6) <span class="cloze-blank" onclick="revealCloze(this, 'raise')">...........</span> poultry and pigs for meat. It is great to live in the countryside.
+                </p>
+            </div>
+
+            <!-- Quiz Questions Container -->
+            <div id="quiz-container">
+                <!-- Javascript will inject all standardized shuffled multiple choices here -->
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-container">
+                <button class="btn-finish" onclick="calculateScore()">NỘP BÀI 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Feedback Modal Popup -->
+    <div class="modal-overlay" id="score-modal">
+        <div class="modal-content">
+            <div class="score-circle" id="modal-score-box">0/0<br><span>Điểm</span></div>
+            <div class="modal-feedback" id="modal-msg">Nhận xét</div>
+            <button class="modal-close-btn" onclick="closeModal()">Làm lại bài thi 🔄</button>
+        </div>
+    </div>
+
+    <!-- Script Application Logic -->
+    <script>
+        // Full raw content object strictly mapped matching requirements
+        const quizData = [
+            // Ex 19 - Passage 1
+            {
+                id: "ex19_1",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 1",
+                question: "In a Vietnamese village, people live (1)_______ to nature and are more self-sufficient.",
+                options: [
+                    { text: "closer", correct: true },
+                    { text: "closest", correct: false },
+                    { text: "more close", correct: false },
+                    { text: "as close", correct: false }
+                ],
+                explanation: `1. <b>Phân tích ngữ pháp:</b> Ta cấu trúc "live close to nature" (sống gần gũi với thiên nhiên). Vế sau dùng cấp độ so sánh hơn "are more self-sufficient", vì vậy vế trước cũng dùng so sánh hơn là <b>closer</b> để đồng bộ cấu trúc.<br>
+                2. <b>Loại trừ:</b> B sai vì không có ngữ cảnh so sánh nhất. C sai vì "close" là tính từ ngắn, dạng so sánh hơn là "closer", không dùng "more close". D sai vì thiếu từ "as" thứ hai để tạo cấu trúc so sánh bằng.`
+            },
+            {
+                id: "ex19_2",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 2",
+                question: "There are also (2)_______ rice fields where farmers work hard...",
+                options: [
+                    { text: "many", correct: true },
+                    { text: "much", correct: false },
+                    { text: "little", correct: false },
+                    { text: "lots", correct: false }
+                ],
+                explanation: `1. <b>Phân tích ngữ pháp & ngữ nghĩa:</b> "rice fields" (những cánh đồng lúa) là danh từ đếm được số nhiều. Do đó, cần điền từ đi với danh từ số nhiều để mang nghĩa "nhiều cánh đồng lúa". Chọn <b>many</b>.<br>
+                2. <b>Loại trừ:</b> A (much) và B (little) chỉ đi với danh từ KHÔNG đếm được. D (lots) bắt buộc phải có "of" đằng sau ("lots of") thì mới cộng với danh từ được.`
+            },
+            {
+                id: "ex19_3",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 3",
+                question: "They often help each other (3)_______ tasks like farming...",
+                options: [
+                    { text: "with", correct: true },
+                    { text: "on", correct: false },
+                    { text: "at", correct: false },
+                    { text: "by", correct: false }
+                ],
+                explanation: `1. <b>Cấu trúc giới từ cố định:</b> Cấu trúc <i>Help somebody WITH something/tasks</i> mang nghĩa là giúp đỡ ai đó làm việc gì, giải quyết công việc gì.<br>
+                2. <b>Dịch nghĩa:</b> "Họ thường giúp đỡ lẫn nhau với các công việc như làm ruộng, xây nhà và nấu ăn." Các giới từ khác như on, at, by không tạo thành cụm từ đúng cấu trúc ngữ pháp này.`
+            },
+            {
+                id: "ex19_4",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 4",
+                question: "where people come together to (4)_______ and share food.",
+                options: [
+                    { text: "celebrate", correct: true },
+                    { text: "train", correct: false },
+                    { text: "surround", correct: false },
+                    { text: "combine", correct: false }
+                ],
+                explanation: `1. <b>Phân tích ngữ nghĩa từ vựng:</b><br>- celebrate (v): ăn mừng, kỷ niệm, chung vui.<br>- train (v): tập luyện.<br>- surround (v): bao quanh.<br>- combine (v): kết hợp.<br>
+                2. <b>Ngữ cảnh:</b> Phía trước đề cập đến "festivals throughout the year" (các lễ hội suốt năm), nơi mọi người tụ họp lại để <b>celebrate</b> (ăn mừng/vui chơi lễ hội) và chia sẻ đồ ăn.`
+            },
+            {
+                id: "ex19_5",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 5",
+                question: "Despite the many benefits of village life, there are also some (5)_______.",
+                options: [
+                    { text: "challenges", correct: true },
+                    { text: "happiness", correct: false },
+                    { text: "advantages", correct: false },
+                    { text: "benefits", correct: false }
+                ],
+                explanation: `1. <b>Phân tích liên từ mang tính đối lập:</b> Từ "Despite" (Mặc dù) báo hiệu vế sau phải mang ý ngược lại với "benefits" (lợi ích). Phía sau có liệt kê: y tế và giáo dục bị hạn chế, người trẻ rời bỏ làng quê... Đây là các mặt tiêu cực.<br>
+                2. <b>Chọn lựa:</b> <b>challenges</b> (những khó khăn, thách thức) hoàn toàn thích hợp. Loại happiness (hạnh phúc), advantages (thuận lợi), benefits (lợi ích).`
+            },
+            {
+                id: "ex19_6",
+                passage: "ex19_p1",
+                qNum: "Exercise 19 - Câu 6",
+                question: "but also has its challenges. (6)_______, many people continue to cherish...",
+                options: [
+                    { text: "However", correct: true },
+                    { text: "Because", correct: false },
+                    { text: "Moreover", correct: false },
+                    { text: "Despite", correct: false }
+                ],
+                explanation: `1. <b>Ngữ pháp vị trí:</b> Từ đứng đầu câu, ngăn cách với câu bằng dấu phẩy "," thì chỉ có trạng từ liên kết như <i>However</i> hoặc <i>Moreover</i>.<br>
+                2. <b>Ngữ nghĩa:</b> Phía trước nói về "challenges" (thử thách), vế sau lại nói "nhiều người vẫn tiếp tục yêu mến và gìn giữ". Đây là mối quan hệ tương phản, chọn <b>However</b> (Tuy nhiên).<br>
+                3. <b>Loại trừ:</b> Because và Despite không đứng riêng biệt ngăn cách bởi dấu phẩy trước mệnh đề như vậy.`
+            },
+
+            // Ex 19 - Passage 2
+            {
+                id: "ex19_2_1",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 1 (Đoạn 2)",
+                question: "Last summer, Long went (1)________ a holiday for two weeks...",
+                options: [
+                    { text: "on", correct: true },
+                    { text: "to", correct: false },
+                    { text: "for", correct: false },
+                    { text: "in", correct: false }
+                ],
+                explanation: `1. <b>Cụm từ cố định (Collocation):</b> Cụm từ <b>go on a holiday</b> mang nghĩa đi nghỉ mát, đi nghỉ lễ.<br>
+                2. Do đó, giới từ chính xác bắt buộc phải điền là <b>on</b>. Các phương án khác không đi kèm cấu trúc này.`
+            },
+            {
+                id: "ex19_2_2",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 2 (Đoạn 2)",
+                question: "He (2)______ a hotel which had a wonderful swimming pool...",
+                options: [
+                    { text: "stayed", correct: true },
+                    { text: "lived", correct: false },
+                    { text: "rented", correct: false },
+                    { text: "hired", correct: false }
+                ],
+                explanation: `1. <b>Phân tích ngữ cảnh & giới từ ngầm:</b> Thông thường chúng ta ở khách sạn ngắn ngày khi đi du lịch sẽ dùng động từ <b>stayed</b> (hoặc rented nếu thuê nguyên căn). Ở đây ngữ cảnh đi du lịch nghỉ dưỡng 2 tuần, chọn stayed (ở lại/lưu trú tại) là phổ biến nhất và tự nhiên nhất.<br>
+                2. <b>Lưu ý:</b> Lived dùng cho trú ngụ lâu dài lâu năm.`
+            },
+            {
+                id: "ex19_2_3",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 3 (Đoạn 2)",
+                question: "He couldn't understand why he felt (3)______ that.",
+                options: [
+                    { text: "like", correct: true },
+                    { text: "as", correct: false },
+                    { text: "so", correct: false },
+                    { text: "Ø", correct: false }
+                ],
+                explanation: `1. <b>Cấu trúc ngữ nghĩa:</b> Cụm từ <b>feel like that</b> tức là cảm thấy giống như thế, cảm thấy như vậy (chỉ trạng thái cơ thể vừa nóng vừa lạnh đột ngột bên trên).<br>
+                2. Loại "as" vì as không dùng so sánh tính chất cảm xúc trực tiếp với "that" trong câu này. Loại "so" vì so đứng trước tính từ (ví dụ: feel so hot).`
+            },
+            {
+                id: "ex19_2_4",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 4 (Đoạn 2)",
+                question: "who was a very nice man, and (4)_______ voice was so sweet.",
+                options: [
+                    { text: "whose", correct: true },
+                    { text: "spoke", correct: false },
+                    { text: "an", correct: false },
+                    { text: "who", correct: false }
+                ],
+                explanation: `1. <b>Mệnh đề quan hệ chỉ sở hữu:</b> Danh từ "voice" (giọng nói) thuộc sở hữu của người bác sĩ (nice man). Ta dùng đại từ quan hệ sở hữu <b>whose</b> + danh từ.<br>
+                2. <b>Dịch nghĩa:</b> "...bác sĩ địa phương, người đàn ông rất tốt bụng và có giọng nói (giọng nói CỦA ông ấy) thật ngọt ngào."`
+            },
+            {
+                id: "ex19_2_5",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 5 (Đoạn 2)",
+                question: '"It\'s too hot for most of us! (5)_______ this medicine, and stay out of the sun."',
+                options: [
+                    { text: "Take", correct: true },
+                    { text: "Eat", correct: false },
+                    { text: "Drink", correct: false },
+                    { text: "Have", correct: false }
+                ],
+                explanation: `1. <b>Kết hợp từ cố định (Collocation):</b> Trong tiếng Anh, hành động uống thuốc viên/uống thuốc trị bệnh luôn luôn dùng động từ <b>Take medicine</b>.<br>
+                2. Tuyệt đối không dùng Eat (ăn) hay Drink (uống nước lỏng thông thường) khi đi với thuốc bệnh trị liệu.`
+            },
+            {
+                id: "ex19_2_6",
+                passage: "ex19_p2",
+                qNum: "Exercise 19 - Câu 6 (Đoạn 2)",
+                question: "Long took the doctor's (6)_______ and stayed in his room...",
+                options: [
+                    { text: "advice", correct: true },
+                    { text: "chance", correct: false },
+                    { text: "opportunity", correct: false },
+                    { text: "advise", correct: false }
+                ],
+                explanation: `1. <b>Từ loại & Ngữ pháp:</b> Sau sở hữu cách "doctor's" ta bắt buộc phải điền một danh từ. <br>
+                2. <b>Phân biệt từ:</b> <i>advice</i> (n) là lời khuyên, còn <i>advise</i> (v) là động từ khuyên bảo. Do đó loại D. Cụm từ "take someone's advice" mang nghĩa nghe theo lời khuyên của ai đó.`
+            },
+
+            // Ex 20 - Notice 1
+            {
+                id: "ex20_1",
+                passage: "ex20_p1",
+                qNum: "Exercise 20 - Câu 1",
+                question: "Please be ready at the school gate (1)______ 7:30 AM this Saturday.",
+                options: [
+                    { text: "at", correct: true },
+                    { text: "on", correct: false },
+                    { text: "for", correct: false },
+                    { text: "in", correct: false }
+                ],
+                explanation: `1. <b>Quy tắc giới từ chỉ thời gian:</b> Chúng ta luôn sử dụng giới từ <b>at</b> trước mốc thời gian giờ giấc cụ thể xác định (ví dụ: at 7:30 AM, at 10 o'clock).<br>
+                2. Giới từ "on" dùng cho thứ/ngày, "in" dùng cho tháng/năm/buổi lớn.`
+            },
+            {
+                id: "ex20_2",
+                passage: "ex20_p1",
+                qNum: "Exercise 20 - Câu 2",
+                question: "Wear comfortable clothes because you (2)______your own pottery!",
+                options: [
+                    { text: "will make", correct: true },
+                    { text: "made", correct: false },
+                    { text: "are making", correct: false },
+                    { text: "make", correct: false }
+                ],
+                explanation: `1. <b>Thì tương lai đơn:</b> Chuyến đi này được thông báo là "upcoming trip" (chuyến đi sắp tới, chưa diễn ra). Hành động tự tay nặn gốm sẽ xảy ra trong tương lai tại buổi đi chơi đó. Dùng <b>will make</b> để diễn tả lời hứa hẹn hoặc hoạt động tương lai.`
+            },
+            {
+                id: "ex20_3",
+                passage: "ex20_p1",
+                qNum: "Exercise 20 - Câu 3",
+                question: "This is a fun way to learn about Vietnamese (3)______ and practice English.",
+                options: [
+                    { text: "culture", correct: true },
+                    { text: "culturally", correct: false },
+                    { text: "cultural", correct: false },
+                    { text: "multicultural", correct: false }
+                ],
+                explanation: `1. <b>Từ loại:</b> Đằng sau tính từ chỉ quốc tịch "Vietnamese", ta cần một danh từ để tạo thành cụm danh từ bổ nghĩa hoàn chỉnh. <br>
+                2. <b>Phân tích:</b> <b>culture</b> (n) là nền văn hóa. Chọn danh từ này tạo thành cụm "Vietnamese culture" (Văn hóa Việt Nam). Các từ khác là trạng từ (culturally) và tính từ (cultural).`
+            },
+            {
+                id: "ex20_4",
+                passage: "ex20_p1",
+                qNum: "Exercise 20 - Câu 4",
+                question: "(4)______ you have any questions, ask your teacher.",
+                options: [
+                    { text: "If", correct: true },
+                    { text: "When", correct: false },
+                    { text: "For", correct: false },
+                    { text: "Unless", correct: false }
+                ],
+                explanation: `1. <b>Câu điều kiện loại 1:</b> Sử dụng từ <b>If</b> (Nếu) để giả định tình huống xảy ra ở hiện tại hoặc tương lai: "Nếu bạn có bất kỳ câu hỏi nào, hãy hỏi giáo viên."<br>
+                2. "Unless" mang nghĩa là trừ khi/nếu không (bằng If...not), lắp vào nghĩa sẽ bị sai.`
+            },
+
+            // Ex 20 - Passage 2
+            {
+                id: "ex20_2_1",
+                passage: "ex20_p2",
+                qNum: "Exercise 20 - Câu 1 (Đoạn 2)",
+                question: "Come to (1)_______ countryside! Life here is quiet and beautiful.",
+                options: [
+                    { text: "the", correct: true },
+                    { text: "no article", correct: false },
+                    { text: "a", correct: false },
+                    { text: "an", correct: false }
+                ],
+                explanation: `1. <b>Mạo từ xác định:</b> Từ "countryside" (vùng nông thôn) luôn luôn đi kèm cố định với mạo từ xác định <b>the</b> tạo thành cụm từ quen thuộc "the countryside".`
+            },
+            {
+                id: "ex20_2_2",
+                passage: "ex20_p2",
+                qNum: "Exercise 20 - Câu 2 (Đoạn 2)",
+                question: "You can walk in green fields, (2)______ clean air, and listen to birds sing.",
+                options: [
+                    { text: "breathe", correct: true },
+                    { text: "cut", correct: false },
+                    { text: "harvest", correct: false },
+                    { text: "unload", correct: false }
+                ],
+                explanation: `1. <b>Sự kết hợp từ (Collocation) về nghĩa:</b> Danh từ "air" (không khí) chỉ đi với hành động <b>breathe</b> (hít thở không khí trong lành). <br>
+                2. Loại trừ: cut (cắt), harvest (gặt hái mùa màng), unload (dỡ hàng hóa).`
+            },
+            {
+                id: "ex20_2_3",
+                passage: "ex20_p2",
+                qNum: "Exercise 20 - Câu 3 (Đoạn 2)",
+                question: "People are (3)______ and always ready to help.",
+                options: [
+                    { text: "friendly", correct: true },
+                    { text: "friendliness", correct: false },
+                    { text: "unfriendly", correct: false },
+                    { text: "friendship", correct: false }
+                ],
+                explanation: `1. <b>Từ loại & Ngữ nghĩa:</b> Đằng sau động từ tobe "are", ta cần một tính từ chỉ đặc điểm con người. Vế sau nói "luôn sẵn sàng giúp đỡ" -> nét tính cách tốt tích cực.<br>
+                2. Chọn tính từ <b>friendly</b> (thân thiện). Loại từ khác: friendliness (danh từ sự thân thiện), friendship (tình bạn), unfriendly (tính từ tiêu cực - không thân thiện).`
+            },
+            {
+                id: "ex20_2_4",
+                passage: "ex20_p2",
+                qNum: "Exercise 20 - Câu 4 (Đoạn 2)",
+                question: "Life in the countryside is good (4)______ your body and mind.",
+                options: [
+                    { text: "for", correct: true },
+                    { text: "with", correct: false },
+                    { text: "to", correct: false },
+                    { text: "at", correct: false }
+                ],
+                explanation: `1. <b>Cấu trúc tính từ đi kèm giới từ:</b> Ta có cấu trúc <b>To be good for somebody/something</b> mang nghĩa là có lợi cho, tốt cho cái gì.<br>
+                2. <b>Dịch nghĩa:</b> Cuộc sống ở nông thôn rất tốt cho cơ thể và tâm trí của bạn.`
+            },
+
+            // Exercise 21 Signs
+            {
+                id: "ex21_1",
+                passage: "ex21",
+                qNum: "Exercise 21 - Câu 1",
+                question: "What does the notice say? (Biển cảnh báo hỏa hoạn thang máy)",
+                options: [
+                    { text: "If there is a fire, don't use the elevator.", correct: true },
+                    { text: "Three people can use the elevator at the same time during a fire.", correct: false },
+                    { text: "For your safety, use the elevator with others during a fire.", correct: false },
+                    { text: "You have to use the elevator when it is on fire.", correct: false }
+                ],
+                explanation: `1. <b>Kiến thức thực tế & Kỹ năng đọc biển hiệu:</b> Biển báo quy định an toàn hỏa hoạn trong tòa nhà luôn ghi rõ không được dùng thang máy khi có cháy vì nguy cơ mất điện và ngạt khói. <br>
+                2. Chọn đáp án C: "Nếu có hỏa hoạn, đừng sử dụng thang máy."`
+            },
+            {
+                id: "ex21_2",
+                passage: "ex21",
+                qNum: "Exercise 21 - Câu 2",
+                question: "What does the sign say? (Biển báo Construction in progress)",
+                options: [
+                    { text: "Be careful because building work is happening.", correct: true },
+                    { text: "There is careful construction.", correct: false },
+                    { text: "Construction must be carefully done in progress.", correct: false },
+                    { text: "You have to construct buildings with caution.", correct: false }
+                ],
+                explanation: `1. <b>Dịch nghĩa biển báo công trường:</b> "Construction in progress" nghĩa là công trình đang trong quá trình xây dựng, thi công. Người đi qua cần cẩn trọng.<br>
+                2. Khớp với đáp án A: Hãy cẩn thận vì công việc xây dựng đang diễn ra.`
+            },
+            {
+                id: "ex21_3",
+                passage: "ex21",
+                qNum: "Exercise 21 - Câu 3",
+                question: "What does the notice say? (Biển cảnh báo mảnh kính vỡ khu vực đỗ xe đạp)",
+                options: [
+                    { text: "Broken glass may damage your bicycle tyles.", correct: true },
+                    { text: "Your bicycle may not be safe here.", correct: false },
+                    { text: "You mustn't touch the glass bicycle.", correct: false },
+                    { text: "Do not leave your bicycle touching the window.", correct: false }
+                ],
+                explanation: `1. <b>Suy luận logic từ biển cảnh báo vật lý:</b> Mảnh kính vỡ (broken glass) trên nền đất có thể đâm thủng lốp xe đạp (bicycle tyres). Biển báo nhằm nhắc nhở người chạy xe tránh khu vực này.<br>
+                2. Chọn C.`
+            },
+            {
+                id: "ex21_4",
+                passage: "ex21",
+                qNum: "Exercise 21 - Câu 4",
+                question: "What does the sign say? (Biển báo cấm câu cá No Fishing)",
+                options: [
+                    { text: "You are not allowed to fish here.", correct: true },
+                    { text: "You must get a license to fish here.", correct: false },
+                    { text: "You don't need to pay attention to your fishing.", correct: false },
+                    { text: "You can only catch certain types of fish.", correct: false }
+                ],
+                explanation: `1. <b>Cấu trúc cấm đoán:</b> Cụm từ "No fishing" đồng nghĩa với cấu trúc <b>be not allowed to do something</b> (không được phép làm gì). <br>
+                2. Chọn A: Bạn không được phép câu cá ở đây.`
+            },
+            {
+                id: "ex21_5",
+                passage: "ex21",
+                qNum: "Exercise 21 - Câu 5",
+                question: "What does the message mean? (Tin nhắn nhờ mua hộ cà phê)",
+                options: [
+                    { text: "Daisy wants Kim to buy some coffee this afternoon.", correct: true },
+                    { text: "Beth will buy coffee tomorrow when she returns home.", correct: false },
+                    { text: "Beth will go to the supermarket tomorrow.", correct: false },
+                    { text: "Daisy should give Beth some money to buy coffee.", correct: false }
+                ],
+                explanation: `1. Phân tích hội thoại tin nhắn nhờ vả mua sắm nhu yếu phẩm hằng ngày. Chọn phương án giải nghĩa trực diện hành động nhờ vả.`
+            },
+
+            // Exercise 22 Reading MCQs
+            {
+                id: "ex22_1_1",
+                passage: "ex22_p1",
+                qNum: "Exercise 22 (Đoạn 1) - Câu 1",
+                question: "What can be the best title for the passage?",
+                options: [
+                    { text: "City Life vs. Country Life: A Comparison", correct: true },
+                    { text: "The Joys of Retirement in the Countryside", correct: false },
+                    { text: "Finding a Job in Rural Areas", correct: false },
+                    { text: "The Challenges of Raising Children in the Country", correct: false }
+                ],
+                explanation: `1. <b>Tìm ý chủ đạo toàn bài đọc:</b> Ngay câu đầu tiên bài viết chỉ rõ: "...it has both advantages and disadvantages". Đoạn 2 nói về điểm tốt (advantages), đoạn 3 nói về điểm hạn chế (disadvantages/drawbacks). <br>
+                2. Do đó, tiêu đề chuẩn xác nhất phải bao quát cả hai mặt so sánh đối chiếu giữa nông thôn và thành thị. Chọn B.`
+            },
+            {
+                id: "ex22_1_2",
+                passage: "ex22_p1",
+                qNum: "Exercise 22 (Đoạn 1) - Câu 2",
+                question: "The word “drawbacks” in paragraph 3 is closest in meaning to __________",
+                options: [
+                    { text: "disadvantages", correct: true },
+                    { text: "benefits", correct: false },
+                    { text: "solutions", correct: false },
+                    { text: "opportunities", correct: false }
+                ],
+                explanation: `1. <b>Từ đồng nghĩa (Synonym):</b> Từ <b>drawbacks</b> mang nghĩa là nhược điểm, điểm bất lợi, hạn chế. Từ này hoàn toàn đồng nghĩa với danh từ <b>disadvantages</b>.<br>
+                2. Các từ khác: benefits (lợi ích), solutions (giải pháp), opportunities (cơ hội) đều mang ý nghĩa tích cực, trái ngược nghĩa của từ.`
+            },
+            {
+                id: "ex22_1_3",
+                passage: "ex22_p1",
+                qNum: "Exercise 22 (Đoạn 1) - Câu 3",
+                question: "The word “it” in paragraph 4 refers to _______.",
+                options: [
+                    { text: "the country", correct: true },
+                    { text: "the city", correct: false },
+                    { text: "a career", correct: false },
+                    { text: "entertainment", correct: false }
+                ],
+                explanation: `1. <b>Tìm từ thay thế đại từ (Reference):</b> Xem câu đứng ngay trước câu chứa từ "it": "the country is more suitable for some people than others. On the whole, <b>it</b> is often the best...". <br>
+                2. Đại từ "it" ở đây thay thế cho danh từ số ít được nhắc đến làm chủ ngữ trước đó chính là <b>the country</b> (vùng nông thôn).`
+            },
+            {
+                id: "ex22_1_4",
+                passage: "ex22_p1",
+                qNum: "Exercise 22 (Đoạn 1) - Câu 4",
+                question: "Which of the following is NOT true according to the passage?",
+                options: [
+                    { text: "People in the country tend to be more unfriendly than those in the city.", correct: true },
+                    { text: "The countryside generally offers more peace and quiet than the city.", correct: false },
+                    { text: "It is typically safer for young children in the country due to less traffic.", correct: false },
+                    { text: "Finding entertainment in the evening can be a challenge in the countryside.", correct: false }
+                ],
+                explanation: `1. <b>Tìm thông tin SAI so với văn bản gốc:</b> Trong đoạn số 2 có dòng viết: "...people tend to be friendlier" (mọi người có xu hướng thân thiện hơn). <br>
+                2. Phương án A ghi ngược lại hoàn toàn là "more unfriendly" (không thân thiện bằng thành thị) -> Đây chính là thông tin Sai cần chọn.`
+            },
+            {
+                id: "ex22_1_5",
+                passage: "ex22_p1",
+                qNum: "Exercise 22 (Đoạn 1) - Câu 5",
+                question: "Which of the following can be inferred from the passage?",
+                options: [
+                    { text: "The decision to live in the city or the country depends on an individual's life stage and priorities.", correct: true },
+                    { text: "Young people should avoid living in the countryside at all costs.", correct: false },
+                    { text: "All city dwellers dream of moving to the countryside.", correct: false },
+                    { text: "There are more job opportunities in the countryside than in the city.", correct: false }
+                ],
+                explanation: `1. <b>Câu hỏi suy luận sâu (Inference):</b> Đoạn kết bài nêu rõ nông thôn tốt cho người già về hưu hoặc nhà có trẻ nhỏ, còn thành phố cung cấp tốt hơn cho người trẻ phát triển sự nghiệp. <br>
+                2. Suy ra, việc chọn nơi sống phụ thuộc vào giai đoạn cuộc đời và mức độ ưu tiên công việc/cuộc sống của mỗi người. Chọn A.`
+            },
+
+            // Exercise 22 - Passage 2
+            {
+                id: "ex22_2_1",
+                passage: "ex22_p2",
+                qNum: "Exercise 22 (Đoạn 2) - Câu 1",
+                question: "What is the main idea of the passage?",
+                options: [
+                    { text: "The diverse livelihoods and lifestyles of people in different regions of Vietnam.", correct: true },
+                    { text: "The types of houses Vietnamese villagers live in.", correct: false },
+                    { text: "The importance of communal houses in Vietnamese villages.", correct: false },
+                    { text: "The impact of natural disasters on the people of Central Vietnam.", correct: false }
+                ],
+                explanation: `1. <b>Ý chính toàn bài đọc:</b> Bài viết liệt kê rất rõ nét sống và nghề nghiệp theo vùng địa lý: Villagers in the South (miền Nam ở nhà sàn tránh lũ), coastal lines (ngư dân miền biển đánh cá), Central of Vietnam (miền Trung hiếu học vượt thiên tai), central highlands and northern mountains (miền núi trồng cây công nghiệp, săn bắn). <br>
+                2. Vậy nội dung chính là sự đa dạng sinh kế và phong cách sống theo vùng miền Việt Nam. Chọn A.`
+            },
+            {
+                id: "ex22_2_2",
+                passage: "ex22_p2",
+                qNum: "Exercise 22 (Đoạn 2) - Câu 3",
+                question: "The word “They” in line 2 refers to _______.",
+                options: [
+                    { text: "villagers", correct: true },
+                    { text: "handicrafts", correct: false },
+                    { text: "Southern Vietnamese", correct: false },
+                    { text: "great events", correct: false }
+                ],
+                explanation: `1. <b>Tìm thực thể quy chiếu:</b> Xét câu trước: "villagers usually earn their living from... <b>They</b> live in a small community...". <br>
+                2. Đại từ "They" đóng vai trò chủ ngữ thay thế trực tiếp cho danh từ người số nhiều ở câu trước là <b>villagers</b> (người dân làng).`
+            },
+            {
+                id: "ex22_2_3",
+                passage: "ex22_p2",
+                qNum: "Exercise 22 (Đoạn 2) - Câu 4",
+                question: "According to the passage, which of the following sentences is TRUE?",
+                options: [
+                    { text: "People in Central Vietnam are generally more diligent due to difficult environmental conditions.", correct: true },
+                    { text: "People in the Southern region build houses on stilts to protect against earthquakes.", correct: false },
+                    { text: "Villagers in Vietnam rarely work in teams.", correct: false },
+                    { text: "People in the Central Highlands primarily earn their living through fishing.", correct: false }
+                ],
+                explanation: `1. <b>Đối chiếu thông tin Đúng trong bài đọc:</b> Đoạn văn có viết về miền Trung: "...suffering lots of natural disasters... citizens tend to be more studious and hard-working...". <br>
+                2. Khớp hoàn toàn với đáp án A (người dân chăm chỉ, cần cù hơn do điều kiện môi trường khó khăn đầy thiên tai). Các câu khác đều sai lệch thông tin gốc (ví dụ miền Nam xây nhà sàn để tránh lũ flood waters chứ không phải tránh động đất earthquakes).`
+            },
+            {
+                id: "ex22_2_4",
+                passage: "ex22_p2",
+                qNum: "Exercise 22 (Đoạn 2) - Câu 5",
+                question: "Which of the following can be inferred from the passage?",
+                options: [
+                    { text: "Geographical conditions significantly influence the economic activities and characteristics of people in Vietnam.", correct: true },
+                    { text: "Vietnamese culture emphasizes individual achievement over community cooperation.", correct: false },
+                    { text: "All Vietnamese people live in villages and engage in farming.", correct: false },
+                    { text: "Festivals in Vietnam are only organized in temples.", correct: false }
+                ],
+                explanation: `1. <b>Suy luận tổng quát:</b> Từ việc mỗi vùng miền (biển, núi cao, đồng bằng ngập lụt) sinh ra một cách thức làm nhà và trồng cây/đánh cá khác nhau, ta kết luận điều kiện địa lý tự nhiên có ảnh hưởng sâu sắc đến hoạt động kinh tế và tính cách của con người cư trú tại đó. Chọn A.`
+            },
+
+            // Exercise 23 Sentence Matching
+            {
+                id: "ex23_1",
+                passage: "ex23_p1",
+                qNum: "Exercise 23 (Đoạn 1) - Câu ghép văn bản hoàn chỉnh",
+                question: "Chọn thứ tự điền chính xác cho các ô trống (1), (2), (3), (4) của đoạn văn 1:",
+                options: [
+                    { text: "(1) C - (2) A - (3) D - (4) B", correct: true },
+                    { text: "(1) A - (2) B - (3) C - (4) D", correct: false },
+                    { text: "(1) D - (2) C - (3) B - (4) A", correct: false },
+                    { text: "(1) B - (2) D - (3) A - (4) C", correct: false }
+                ],
+                explanation: `Đối chiếu trực tiếp mã đáp án khớp với khóa dữ liệu đề bài cung cấp sẵn:<br>
+                (1) Điền C: <i>"They mainly live in rural areas in the lowlands"</i> liên kết với cụm từ các nhóm dân tộc thiểu số và vùng miền.<br>
+                (2) Điền A: <i>"each group has its own language, culture and lifestyle"</i> dựa theo điều kiện tự nhiên bản địa.<br>
+                (3) Điền D: <i>"people in the countryside live a quieter and more peaceful life"</i> tương phản với diện tích đất lớn.<br>
+                (4) Điền B: <i>"National holidays are the time for them"</i> giải thích mốc thời gian về thăm quê khiến thành phố vắng lặng.`
+            },
+            {
+                id: "ex23_2",
+                passage: "ex23_p2",
+                qNum: "Exercise 23 (Đoạn 2) - Câu ghép văn bản hoàn chỉnh",
+                question: "Chọn thứ tự điền chính xác cho các ô trống (1), (2), (3), (4) của đoạn văn 2 (English villages):",
+                options: [
+                    { text: "(1) C - (2) A - (3) B - (4) D", correct: true },
+                    { text: "(1) B - (2) D - (3) A - (4) C", correct: false },
+                    { text: "(1) A - (2) C - (3) D - (4) B", correct: false },
+                    { text: "(1) D - (2) B - (3) C - (4) A", correct: false }
+                ],
+                explanation: `Khớp theo dữ liệu đề bài gốc đưa ra:<br>
+                (1) Ghép với C: <i>and go to the country for the summer holidays</i><br>
+                (2) Ghép với A: <i>Almost every village has a church</i><br>
+                (3) Ghép với B: <i>Country life is now fairly comfortable and many villages</i><br>
+                (4) Ghép với D: <i>what they can't find in the village shops</i>`
+            }
+        ];
+
+        // Web Audio API Sound Generator (No external links)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // High pitch 'Ding' sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1);  // A5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                // Sad falling 'Téo tèo tèo' sound
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                osc.frequency.linearRampToValueAtTime(146.83, audioCtx.currentTime + 0.15); // D3
+                osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.3); // A2
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+            }
+        }
+
+        // Shuffle utility
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Render the standardized game items
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, index) => {
+                // Shuffle options per question natively
+                const shuffledOptions = shuffleArray([...q.options]);
+
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                block.id = `qblock-${q.id}`;
+
+                let optionsHTML = '';
+                shuffledOptions.forEach(opt => {
+                    optionsHTML += `
+                        <button class="option-btn" 
+                                data-correct="${opt.correct}" 
+                                onclick="checkOptionClick(this, '${q.id}')">
+                            ${opt.text}
+                        </button>
+                    `;
+                });
+
+                block.innerHTML = `
+                    <div class="question-text">${index + 1}. [${q.qNum}] ${q.question}</div>
+                    <div class="options-grid">${optionsHTML}</div>
+                    <div class="explanation-block" id="explain-${q.id}">
+                        <strong>💡 GIẢI THÍCH CHI TIẾT TỪ THẠC SỸ:</strong><br>${q.explanation}
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        // Action handles on option selection
+        function checkOptionClick(btn, qId) {
+            const parent = btn.parentElement;
+            const allButtons = parent.querySelectorAll('.option-btn');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+            const expBlock = document.getElementById(`explain-${qId}`);
+
+            // Disable further selection for this block
+            allButtons.forEach(b => b.setAttribute('disabled', 'true'));
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                triggerConfettiBurst();
+            } else {
+                btn.classList.add('incorrect');
+                // Shake effect on the block container
+                document.getElementById(`qblock-${qId}`).classList.add('shake');
+                playSound('wrong');
+                
+                // Instantly highlight the correct option for students
+                allButtons.forEach(b => {
+                    if (b.getAttribute('data-correct') === 'true') {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            // Expose the comprehensive explanation block instantly
+            if (expBlock) expBlock.style.display = 'block';
+        }
+
+        // Handle text cloze element interaction
+        function revealCloze(element, correctText) {
+            if (!element.classList.contains('revealed')) {
+                element.textContent = " " + correctText + " ";
+                element.classList.add('revealed');
+                playSound('correct');
+            }
+        }
+
+        // Independent interactive translation toggles
+        function toggleTranslation(id) {
+            const box = document.getElementById(id);
+            if (box.style.display === 'block') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'block';
+            }
+        }
+
+        // Countdown Timer Logic
+        let timerInterval = null;
+        let totalSeconds = 600; // 10 minutes
+        let isPaused = true;
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isPaused) {
+                isPaused = false;
+                btn.textContent = "TẠM DỪNG 🛑";
+                btn.style.background = "#FF4757";
+                btn.style.boxShadow = "0 4px 0 #b32424";
+                
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        alert("Đã hết giờ làm bài. Bạn vẫn có thể tiếp tục làm, nhưng nhớ là trong phòng thi thật, bạn chỉ nên làm một bài như thế này trong 10 phút thôi nha.");
+                    }
+                }, 1000);
+            } else {
+                isPaused = true;
+                btn.textContent = "TIẾP TỤC LÀM BÀI ▶️";
+                btn.style.background = "#00C9A7";
+                btn.style.boxShadow = "0 4px 0 #00a88b";
+                clearInterval(timerInterval);
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById('timer-text').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Total Score evaluation engine
+        function calculateScore() {
+            const totalQuestions = quizData.length;
+            let correctCount = 0;
+
+            quizData.forEach(q => {
+                const block = document.getElementById(`qblock-${q.id}`);
+                if (block) {
+                    const correctSelected = block.querySelector('.option-btn.correct:not([disabled])');
+                    // Check if user has engaged and selected accurately
+                    const userPickedCorrect = block.querySelector('.option-btn.correct.incorrect') === null && block.querySelector('.option-btn.correct');
+                    if (userPickedCorrect) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            // Calculate feedback text standard matching gamification style
+            let remark = "";
+            const ratio = correctCount / totalQuestions;
+            if (ratio === 1) { remark = "🏆 THIÊN TÀI TIẾNG ANH! Bạn đạt điểm tuyệt đối xuất sắc!"; }
+            else if (ratio >= 0.7) { remark = "🌟 LÀM TỐT LẮM! Kỹ năng đọc hiểu của bạn rất cừ khôi!"; }
+            else { remark = "💪 CỐ LÊN NHÉ! Đọc kỹ bài dịch và giải thích từ Ms Lê Hằng để tiến bộ nha!"; }
+
+            document.getElementById('modal-score-box').innerHTML = `${correctCount}/${totalQuestions}<br><span>Đúng</span>`;
+            document.getElementById('modal-msg').textContent = remark;
+            document.getElementById('score-modal').style.display = 'flex';
+            
+            if(ratio >= 0.7) {
+                // Continuous confetti show on high performance
+                for(let i=0; i<5; i++) {
+                    setTimeout(triggerConfettiBurst, i * 400);
+                }
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('score-modal').style.display = 'none';
+            // Soft page resets
+            renderQuiz();
+            const clozes = document.querySelectorAll('.cloze-blank');
+            clozes.forEach(c => {
+                c.textContent = "...........";
+                c.classList.remove('revealed');
+            });
+        }
+
+        // Confetti Canvas Particle Generation Engine
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfettiBurst() {
+            const colors = ['#8854C0', '#00C9A7', '#FDCB6E', '#FF4757', '#00D26A'];
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    radius: Math.random() * 5 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.5) * 12 - 4,
+                    alpha: 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2; // gravity factor
+                p.alpha -= 0.015;
+                p.rotation += p.rotationSpeed;
+
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.radius, -p.radius, p.radius * 2, p.radius * 2);
+                    ctx.restore();
+                }
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+        updateConfetti();
+
+        // Initial setup load
+        window.onload = () => {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
